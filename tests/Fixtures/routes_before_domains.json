@@ -1,150 +1,1781 @@
 [
-{"domain": null, "method": "DELETE", "uri": "api/internship-groups/{group}/students/remove", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@detachStudents", "middleware": ["api"]},
-{"domain": null, "method": "DELETE", "uri": "faculties/{faculty}", "name": "academic.faculties.destroy", "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"]},
-{"domain": null, "method": "DELETE", "uri": "groups/{group}", "name": "academic.groups.delete", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@delete", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "DELETE", "uri": "notifications/{id}", "name": "notifications.destroy", "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "DELETE", "uri": "resource/{resource}", "name": "resource.destroy", "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"]},
-{"domain": null, "method": "DELETE", "uri": "schools/{school}", "name": "academic.schools.destroy", "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "DELETE", "uri": "sections/{section}", "name": "academic.sections.destroy", "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "DELETE", "uri": "settings/document/{document}", "name": "settings.academic.document.destroy", "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "DELETE", "uri": "settings/profile", "name": "profile.destroy", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"]},
-{"domain": null, "method": "DELETE", "uri": "user/two-factor-authentication", "name": "two-factor.disable", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticationController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "GET|HEAD", "uri": "/", "name": "home", "action": "Closure", "middleware": ["web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/dossiers/filter", "name": "academic.dossiers.api.filter", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@getAssignmentsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/groups/internship/filter", "name": "academic.groups.api.internship.filter", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/groups/student/filter", "name": "academic.groups.api.student.filter", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getStudentsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/internship/companies/verify/{ruc}", "name": "academic.internship.api.company.verify", "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@verifyCompany", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/internship/validation/filter", "name": "academic.internship.api.validation.filter", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@getAssignmentsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/internship/validation/{assignment}", "name": "academic.internship.api.validation", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@getDetailPlacement", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "api/user", "name": null, "action": "Closure", "middleware": ["api", "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"]},
-{"domain": null, "method": "GET|HEAD", "uri": "assignments/api/requests/{assignment}", "name": "academic.assignments.api.requests.get", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@getAssignmentRequest", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "bolsa", "name": "bolsa.index", "action": "Closure", "middleware": ["web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dashboard", "name": "dashboard", "action": "App\\Domains\\Dashboard\\Http\\Controllers\\DashboardController", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"]},
-{"domain": null, "method": "GET|HEAD", "uri": "documents/{document}/file", "name": "documents.file", "action": "App\\Domains\\Documents\\Http\\Controllers\\SignedDocumentController", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Routing\\Middleware\\ValidateSignature"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossier", "name": "academic.dossiers.submission", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@SubmissionIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:3,4,5"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossiers/api/validations/{assignment}", "name": "academic.dossiers.api.validations", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@getDetailDossier", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossiers/student", "name": "academic.dossiers.student", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@StudentDossierIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossiers/supervisor", "name": "academic.dossiers.supervisor", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@SupervisorDossierIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossiers/teacher", "name": "academic.dossiers.teacher", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@TeacherDossierIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "GET|HEAD", "uri": "dossiers/validation/{dossier}", "name": "academic.dossiers.validation.show", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@showValidation", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "email/verify", "name": "verification.notice", "action": "Laravel\\Fortify\\Http\\Controllers\\EmailVerificationPromptController@__invoke", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "email/verify/{id}/{hash}", "name": "verification.verify", "action": "Laravel\\Fortify\\Http\\Controllers\\VerifyEmailController@__invoke", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Routing\\Middleware\\ValidateSignature", "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"]},
-{"domain": null, "method": "GET|HEAD", "uri": "faculties", "name": "academic.faculties.index", "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"]},
-{"domain": null, "method": "GET|HEAD", "uri": "forgot-password", "name": "password.request", "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@create", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/api/groups/{group}/students", "name": "academic.groups.api.group_students", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/api/sections/{section}/dependencies", "name": "academic.groups.api.dependencies", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getDependencies", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/api/sections/{section}/students", "name": "academic.groups.api.students", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/api/supervision/{group}/students", "name": "academic.groups.api.supervision_students", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupStudentsDetails", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:4"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/internship", "name": "academic.groups.internship", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexByInternship", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/student", "name": "academic.groups.student", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexByStudent", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "groups/supervision", "name": "academic.groups.supervision", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexBySupervision", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:4"]},
-{"domain": null, "method": "GET|HEAD", "uri": "internship", "name": "academic.internship.submission", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@SubmissionIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5", "App\\Shared\\Http\\Middleware\\EnsureHasRole:5"]},
-{"domain": null, "method": "GET|HEAD", "uri": "internship/settings", "name": "academic.internship.settings", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "internship/validation", "name": "academic.internship.validation", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@ValidationIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "login", "name": "login", "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "notifications", "name": "notifications.index", "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "GET|HEAD", "uri": "register", "name": "register.index", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "registro-empresa", "name": "empresa.registro", "action": "Closure", "middleware": ["web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "requests/by-assignment/{assignment}", "name": "requests.by-assignment", "action": "App\\Domains\\Requests\\Http\\Controllers\\RequestController@getRequestAssignment", "middleware": ["web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "reset-password/{token}", "name": "password.reset", "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@create", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "resource", "name": "resource.index", "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"]},
-{"domain": null, "method": "GET|HEAD", "uri": "sanctum/csrf-cookie", "name": "sanctum.csrf-cookie", "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show", "middleware": ["web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "schools", "name": "academic.schools.index", "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "GET|HEAD", "uri": "sections", "name": "academic.sections.index", "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "GET|HEAD", "uri": "semesters", "name": "academic.semesters.index", "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/about", "name": "settings.about", "action": "Closure", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/appearance", "name": "appearance.edit", "action": "Closure", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/document", "name": "settings.academic.document", "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/internship", "name": "settings.academic.internship", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/password", "name": "user-password.edit", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\PasswordController@edit", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/profile", "name": "profile.edit", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@edit", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "GET|HEAD", "uri": "settings/two-factor", "name": "two-factor.show", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\TwoFactorAuthenticationController@show", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "GET|HEAD", "uri": "storage/{path}", "name": "storage.local", "action": "Closure", "middleware": []},
-{"domain": null, "method": "GET|HEAD", "uri": "students", "name": "academic.students.index", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "subadmins", "name": "academic.subadmins.index", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listSubAdmins", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/api/assignments/{assignment}/annexes", "name": "academic.supervision.api.annexes", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getSupervisionAnnexes", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/api/groups", "name": "academic.supervision.api.groups", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getGroupsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/api/groups/{group}/students/filter", "name": "academic.supervision.api.group_students_filter", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getStudentsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/api/students/search", "name": "academic.supervision.api.students_search", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@searchStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/student", "name": "academic.supervision.student", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@studentIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:5"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/submission", "name": "academic.supervision.submission", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@submissionIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3,4"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervision/validation", "name": "academic.supervision.validation", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@validationIndex", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "supervisors", "name": "academic.supervisors.index", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listSupervisors", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD", "uri": "teachers", "name": "academic.teachers.index", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listTeachers", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "GET|HEAD", "uri": "two-factor-challenge", "name": "two-factor.login", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticatedSessionController@create", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "up", "name": null, "action": "Closure", "middleware": []},
-{"domain": null, "method": "GET|HEAD", "uri": "user/confirm-password", "name": "password.confirm", "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@show", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "user/confirmed-password-status", "name": "password.confirmation", "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedPasswordStatusController@show", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]},
-{"domain": null, "method": "GET|HEAD", "uri": "user/two-factor-qr-code", "name": "two-factor.qr-code", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorQrCodeController@show", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "GET|HEAD", "uri": "user/two-factor-recovery-codes", "name": "two-factor.recovery-codes", "action": "Laravel\\Fortify\\Http\\Controllers\\RecoveryCodeController@index", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "GET|HEAD", "uri": "user/two-factor-secret-key", "name": "two-factor.secret-key", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorSecretKeyController@show", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "GET|HEAD", "uri": "users/filter", "name": "academic.users.filter", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@getAssignmentsByFilter", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS", "uri": "settings", "name": null, "action": "Illuminate\\Routing\\RedirectController", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "api/documents/{document}/status", "name": null, "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentController@updateStatus", "middleware": ["api"]},
-{"domain": null, "method": "PATCH", "uri": "api/internships/{document}/status", "name": null, "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateInternshipStatus", "middleware": ["api"]},
-{"domain": null, "method": "PATCH", "uri": "api/supervisions/{evaluation}/status", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@updateEvaluationStatus", "middleware": ["api"]},
-{"domain": null, "method": "PATCH", "uri": "assignments/api/requests/{userRequest}/status", "name": "academic.assignments.api.requests.status", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@updateAssignmentRequestStatus", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "assignments/{assignment}/select", "name": "assignments.select", "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncAssignment", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "dossiers/{document}/status", "name": "academic.dossiers.document.status", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@updateDossierStatus", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "evaluations/{evaluation}/status", "name": "academic.supervision.update", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@updateEvaluationStatus", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "faculties/{faculty}", "name": "academic.faculties.update", "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"]},
-{"domain": null, "method": "PATCH", "uri": "faculties/{faculty}/schools/{school}", "name": "academic.schools.update", "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "PATCH", "uri": "internship/documents/{document}/status", "name": "academic.internship.documents.status", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateInternshipStatus", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "internship/placements/{placement}", "name": "academic.internship.placements.update", "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"]},
-{"domain": null, "method": "PATCH", "uri": "internship/placements/{placement}/status", "name": "academic.internship.placements.status", "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@updateStatus", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "internship/{internship}/grade", "name": "academic.internship.grade", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateGrade", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "notifications/read-all", "name": "notifications.markAllAsRead", "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@markAllAsRead", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "notifications/{id}/read", "name": "notifications.read", "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@markAsRead", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "requests/{request}/management-status", "name": "requests.management.status", "action": "App\\Domains\\Requests\\Http\\Controllers\\RequestController@updateManagementRequestStatus", "middleware": ["web"]},
-{"domain": null, "method": "PATCH", "uri": "semesters/{semester}", "name": "academic.semesters.update", "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PATCH", "uri": "semesters/{semester}/select", "name": "semesters.select", "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncSemester", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "settings/profile", "name": "profile.update", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "settings/profile/details", "name": "profile.details.update", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileDetailsController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "PATCH", "uri": "staffs/{staff}/select", "name": "staffs.select", "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncStaff", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "POST", "uri": "api/documents/upload", "name": null, "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentController@store", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/internship-groups", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@store", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/internship-groups/{group}/students", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@attachStudents", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/internship-groups/{group}/students/move", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@moveStudents", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/internships/document/store", "name": null, "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeDocumentInternship", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/internships/{assignment}/store", "name": null, "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@store", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "api/supervisions/{supervision}/evaluation", "name": null, "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@storeEvaluation", "middleware": ["api"]},
-{"domain": null, "method": "POST", "uri": "assignments/{assignment}/manage", "name": "academic.assignments.manage", "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@storeAssignmentManage", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "dossiers/document/store", "name": "academic.dossiers.document.store", "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@storeDocumentDossier", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:3,4,5"]},
-{"domain": null, "method": "POST", "uri": "email/verification-notification", "name": "verification.send", "action": "Laravel\\Fortify\\Http\\Controllers\\EmailVerificationNotificationController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"]},
-{"domain": null, "method": "POST", "uri": "faculties", "name": "academic.faculties.store", "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"]},
-{"domain": null, "method": "POST", "uri": "faculties/{faculty}/schools", "name": "academic.schools.store", "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "POST", "uri": "forgot-password", "name": "password.email", "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "POST", "uri": "groups", "name": "academic.groups.store", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "groups/{group}/attach", "name": "academic.groups.attach", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@attachStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "groups/{group}/detach", "name": "academic.groups.detach", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@detachStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "groups/{group}/move", "name": "academic.groups.move", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@moveStudents", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "internship/documents/{document}", "name": "academic.internship.documents.store", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeDocumentInternship", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"]},
-{"domain": null, "method": "POST", "uri": "internship/placements", "name": "academic.internship.placements.store", "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"]},
-{"domain": null, "method": "POST", "uri": "internship/placements/{placement}/documents", "name": "academic.internship.placements.documents.store", "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@storeDocument", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"]},
-{"domain": null, "method": "POST", "uri": "internship/{internship}/grade-change-request", "name": "academic.internship.grade-change-request", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeRequestGradeChangeInternship", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "login", "name": "login.store", "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web", "Illuminate\\Routing\\Middleware\\ThrottleRequests:login"]},
-{"domain": null, "method": "POST", "uri": "logout", "name": "logout", "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@destroy", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]},
-{"domain": null, "method": "POST", "uri": "register/academic", "name": "register.academic", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userAcademicRegistration", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "register/academic-massive", "name": "register.academic.massive", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userAcademicRegistrationMassive", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "register/company", "name": "register.company", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userCompanyRegistration", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "register/step-one", "name": "register.step-one", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@stepOne", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "register/step-two", "name": "register.step-two", "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@stepTwo", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "reset-password", "name": "password.update", "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"]},
-{"domain": null, "method": "POST", "uri": "resource", "name": "resource.store", "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"]},
-{"domain": null, "method": "POST", "uri": "schools/{school}/sections", "name": "academic.sections.store", "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"]},
-{"domain": null, "method": "POST", "uri": "semesters/{semester}/back", "name": "academic.semesters.back", "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@backCurrentSemester", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "semesters/{semester}/close", "name": "academic.semesters.close", "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@closeCurrentSemester", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "settings/document", "name": "settings.academic.document.store", "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "POST", "uri": "settings/profile/media", "name": "profile.media.update", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileMediaController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]},
-{"domain": null, "method": "POST", "uri": "supervision/assignments/{assignment}/evaluation", "name": "academic.supervision.store", "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@storeEvaluation", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3,4"]},
-{"domain": null, "method": "POST", "uri": "two-factor-challenge", "name": "two-factor.login.store", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticatedSessionController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web", "Illuminate\\Routing\\Middleware\\ThrottleRequests:two-factor"]},
-{"domain": null, "method": "POST", "uri": "user/confirm-password", "name": "password.confirm.store", "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]},
-{"domain": null, "method": "POST", "uri": "user/confirmed-two-factor-authentication", "name": "two-factor.confirm", "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedTwoFactorAuthenticationController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "POST", "uri": "user/two-factor-authentication", "name": "two-factor.enable", "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticationController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "POST", "uri": "user/two-factor-recovery-codes", "name": "two-factor.regenerate-recovery-codes", "action": "Laravel\\Fortify\\Http\\Controllers\\RecoveryCodeController@store", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web", "Illuminate\\Auth\\Middleware\\RequirePassword"]},
-{"domain": null, "method": "PUT", "uri": "groups/{group}", "name": "academic.groups.update", "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PUT", "uri": "internship/settings", "name": "academic.internship.settings.update", "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PUT", "uri": "resource/{resource}", "name": "resource.update", "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"]},
-{"domain": null, "method": "PUT", "uri": "settings/document/{document}", "name": "settings.academic.document.update", "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2", "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess", "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"]},
-{"domain": null, "method": "PUT", "uri": "settings/password", "name": "user-password.update", "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\PasswordController@update", "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate", "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified", "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"]}
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "api/internship-groups/{group}/students/remove",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@detachStudents",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "faculties/{faculty}",
+        "name": "academic.faculties.destroy",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "groups/{group}",
+        "name": "academic.groups.delete",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@delete",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "notifications/{id}",
+        "name": "notifications.destroy",
+        "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@destroy",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "resource/{resource}",
+        "name": "resource.destroy",
+        "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "schools/{school}",
+        "name": "academic.schools.destroy",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "sections/{section}",
+        "name": "academic.sections.destroy",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "settings/document/{document}",
+        "name": "settings.academic.document.destroy",
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "settings/profile",
+        "name": "profile.destroy",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "DELETE",
+        "uri": "user/two-factor-authentication",
+        "name": "two-factor.disable",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticationController@destroy",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "/",
+        "name": "home",
+        "action": "Closure",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/dossiers/filter",
+        "name": "academic.dossiers.api.filter",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@getAssignmentsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/groups/internship/filter",
+        "name": "academic.groups.api.internship.filter",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/groups/student/filter",
+        "name": "academic.groups.api.student.filter",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getStudentsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/internship/companies/verify/{ruc}",
+        "name": "academic.internship.api.company.verify",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@verifyCompany",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/internship/validation/filter",
+        "name": "academic.internship.api.validation.filter",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@getAssignmentsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/internship/validation/{assignment}",
+        "name": "academic.internship.api.validation",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@getDetailPlacement",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "api/user",
+        "name": null,
+        "action": "Closure",
+        "middleware": [
+            "api",
+            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "assignments/api/requests/{assignment}",
+        "name": "academic.assignments.api.requests.get",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@getAssignmentRequest",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "bolsa",
+        "name": "bolsa.index",
+        "action": "Closure",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dashboard",
+        "name": "dashboard",
+        "action": "App\\Domains\\Dashboard\\Http\\Controllers\\DashboardController",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "documents/{document}/file",
+        "name": "documents.file",
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\SignedDocumentController",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Routing\\Middleware\\ValidateSignature"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossier",
+        "name": "academic.dossiers.submission",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@SubmissionIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:3,4,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossiers/api/validations/{assignment}",
+        "name": "academic.dossiers.api.validations",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@getDetailDossier",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossiers/student",
+        "name": "academic.dossiers.student",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@StudentDossierIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossiers/supervisor",
+        "name": "academic.dossiers.supervisor",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@SupervisorDossierIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossiers/teacher",
+        "name": "academic.dossiers.teacher",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@TeacherDossierIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "dossiers/validation/{dossier}",
+        "name": "academic.dossiers.validation.show",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@showValidation",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "email/verify",
+        "name": "verification.notice",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\EmailVerificationPromptController@__invoke",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "email/verify/{id}/{hash}",
+        "name": "verification.verify",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\VerifyEmailController@__invoke",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Routing\\Middleware\\ValidateSignature",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "faculties",
+        "name": "academic.faculties.index",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "forgot-password",
+        "name": "password.request",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@create",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/api/groups/{group}/students",
+        "name": "academic.groups.api.group_students",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/api/sections/{section}/dependencies",
+        "name": "academic.groups.api.dependencies",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getDependencies",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/api/sections/{section}/students",
+        "name": "academic.groups.api.students",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/api/supervision/{group}/students",
+        "name": "academic.groups.api.supervision_students",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@getGroupStudentsDetails",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/internship",
+        "name": "academic.groups.internship",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexByInternship",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/student",
+        "name": "academic.groups.student",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexByStudent",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "groups/supervision",
+        "name": "academic.groups.supervision",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@indexBySupervision",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "internship",
+        "name": "academic.internship.submission",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@SubmissionIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "internship/settings",
+        "name": "academic.internship.settings",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "internship/validation",
+        "name": "academic.internship.validation",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@ValidationIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "login",
+        "name": "login",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "notifications",
+        "name": "notifications.index",
+        "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@index",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "register",
+        "name": "register.index",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "registro-empresa",
+        "name": "empresa.registro",
+        "action": "Closure",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "requests/by-assignment/{assignment}",
+        "name": "requests.by-assignment",
+        "action": "App\\Domains\\Requests\\Http\\Controllers\\RequestController@getRequestAssignment",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "reset-password/{token}",
+        "name": "password.reset",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@create",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "resource",
+        "name": "resource.index",
+        "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "sanctum/csrf-cookie",
+        "name": "sanctum.csrf-cookie",
+        "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "schools",
+        "name": "academic.schools.index",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "sections",
+        "name": "academic.sections.index",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "semesters",
+        "name": "academic.semesters.index",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/about",
+        "name": "settings.about",
+        "action": "Closure",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/appearance",
+        "name": "appearance.edit",
+        "action": "Closure",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/document",
+        "name": "settings.academic.document",
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/internship",
+        "name": "settings.academic.internship",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/password",
+        "name": "user-password.edit",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\PasswordController@edit",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/profile",
+        "name": "profile.edit",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@edit",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "settings/two-factor",
+        "name": "two-factor.show",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\TwoFactorAuthenticationController@show",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "storage/{path}",
+        "name": "storage.local",
+        "action": "Closure",
+        "middleware": []
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "students",
+        "name": "academic.students.index",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "subadmins",
+        "name": "academic.subadmins.index",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listSubAdmins",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/api/assignments/{assignment}/annexes",
+        "name": "academic.supervision.api.annexes",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getSupervisionAnnexes",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/api/groups",
+        "name": "academic.supervision.api.groups",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getGroupsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/api/groups/{group}/students/filter",
+        "name": "academic.supervision.api.group_students_filter",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@getStudentsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/api/students/search",
+        "name": "academic.supervision.api.students_search",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@searchStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/submission",
+        "name": "academic.supervision.submission",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@submissionIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervision/validation",
+        "name": "academic.supervision.validation",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@validationIndex",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "supervisors",
+        "name": "academic.supervisors.index",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listSupervisors",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "teachers",
+        "name": "academic.teachers.index",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@listTeachers",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "two-factor-challenge",
+        "name": "two-factor.login",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticatedSessionController@create",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "up",
+        "name": null,
+        "action": "Closure",
+        "middleware": []
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "user/confirm-password",
+        "name": "password.confirm",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@show",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "user/confirmed-password-status",
+        "name": "password.confirmation",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedPasswordStatusController@show",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "user/two-factor-qr-code",
+        "name": "two-factor.qr-code",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorQrCodeController@show",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "user/two-factor-recovery-codes",
+        "name": "two-factor.recovery-codes",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\RecoveryCodeController@index",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "user/two-factor-secret-key",
+        "name": "two-factor.secret-key",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorSecretKeyController@show",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD",
+        "uri": "users/filter",
+        "name": "academic.users.filter",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@getAssignmentsByFilter",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS",
+        "uri": "settings",
+        "name": null,
+        "action": "Illuminate\\Routing\\RedirectController",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "api/documents/{document}/status",
+        "name": null,
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentController@updateStatus",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "api/internships/{document}/status",
+        "name": null,
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateInternshipStatus",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "api/supervisions/{evaluation}/status",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@updateEvaluationStatus",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "assignments/api/requests/{userRequest}/status",
+        "name": "academic.assignments.api.requests.status",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@updateAssignmentRequestStatus",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "assignments/{assignment}/select",
+        "name": "assignments.select",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncAssignment",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "dossiers/{document}/status",
+        "name": "academic.dossiers.document.status",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@updateDossierStatus",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "evaluations/{evaluation}/status",
+        "name": "academic.supervision.update",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@updateEvaluationStatus",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "faculties/{faculty}",
+        "name": "academic.faculties.update",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "faculties/{faculty}/schools/{school}",
+        "name": "academic.schools.update",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "internship/documents/{document}/status",
+        "name": "academic.internship.documents.status",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateInternshipStatus",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "internship/placements/{placement}",
+        "name": "academic.internship.placements.update",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "internship/placements/{placement}/status",
+        "name": "academic.internship.placements.status",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@updateStatus",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "internship/{internship}/grade",
+        "name": "academic.internship.grade",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@updateGrade",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "notifications/read-all",
+        "name": "notifications.markAllAsRead",
+        "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@markAllAsRead",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "notifications/{id}/read",
+        "name": "notifications.read",
+        "action": "App\\Domains\\Notifications\\Http\\Controllers\\NotificationController@markAsRead",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "requests/{request}/management-status",
+        "name": "requests.management.status",
+        "action": "App\\Domains\\Requests\\Http\\Controllers\\RequestController@updateManagementRequestStatus",
+        "middleware": ["web"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "semesters/{semester}",
+        "name": "academic.semesters.update",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "semesters/{semester}/select",
+        "name": "semesters.select",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncSemester",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "settings/profile",
+        "name": "profile.update",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileController@update",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "settings/profile/details",
+        "name": "profile.details.update",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileDetailsController@update",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "PATCH",
+        "uri": "staffs/{staff}/select",
+        "name": "staffs.select",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\AcademicSessionController@syncStaff",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/documents/upload",
+        "name": null,
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentController@store",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/internship-groups",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@store",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/internship-groups/{group}/students",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@attachStudents",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/internship-groups/{group}/students/move",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@moveStudents",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/internships/document/store",
+        "name": null,
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeDocumentInternship",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/internships/{assignment}/store",
+        "name": null,
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@store",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "api/supervisions/{supervision}/evaluation",
+        "name": null,
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@storeEvaluation",
+        "middleware": ["api"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "assignments/{assignment}/manage",
+        "name": "academic.assignments.manage",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\UserAssignmentController@storeAssignmentManage",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "dossiers/document/store",
+        "name": "academic.dossiers.document.store",
+        "action": "App\\Domains\\Dossier\\Http\\Controllers\\DossierController@storeDocumentDossier",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:3,4,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "email/verification-notification",
+        "name": "verification.send",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\EmailVerificationNotificationController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "faculties",
+        "name": "academic.faculties.store",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\FacultyController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "faculties/{faculty}/schools",
+        "name": "academic.schools.store",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SchoolController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "forgot-password",
+        "name": "password.email",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "groups",
+        "name": "academic.groups.store",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "groups/{group}/attach",
+        "name": "academic.groups.attach",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@attachStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "groups/{group}/detach",
+        "name": "academic.groups.detach",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@detachStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "groups/{group}/move",
+        "name": "academic.groups.move",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@moveStudents",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "internship/documents/{document}",
+        "name": "academic.internship.documents.store",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeDocumentInternship",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "internship/placements",
+        "name": "academic.internship.placements.store",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "internship/placements/{placement}/documents",
+        "name": "academic.internship.placements.documents.store",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\PlacementController@storeDocument",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,5"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "internship/{internship}/grade-change-request",
+        "name": "academic.internship.grade-change-request",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipController@storeRequestGradeChangeInternship",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "login",
+        "name": "login.store",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:login"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "logout",
+        "name": "logout",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@destroy",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "register/academic",
+        "name": "register.academic",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userAcademicRegistration",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "register/academic-massive",
+        "name": "register.academic.massive",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userAcademicRegistrationMassive",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "register/company",
+        "name": "register.company",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@userCompanyRegistration",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "register/step-one",
+        "name": "register.step-one",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@stepOne",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "register/step-two",
+        "name": "register.step-two",
+        "action": "App\\Domains\\Registration\\Http\\Controllers\\UserRegistrationController@stepTwo",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "reset-password",
+        "name": "password.update",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "resource",
+        "name": "resource.store",
+        "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "schools/{school}/sections",
+        "name": "academic.sections.store",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SectionController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "semesters/{semester}/back",
+        "name": "academic.semesters.back",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@backCurrentSemester",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "semesters/{semester}/close",
+        "name": "academic.semesters.close",
+        "action": "App\\Domains\\Academic\\Http\\Controllers\\SemesterController@closeCurrentSemester",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "settings/document",
+        "name": "settings.academic.document.store",
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "settings/profile/media",
+        "name": "profile.media.update",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\ProfileMediaController@update",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "supervision/assignments/{assignment}/evaluation",
+        "name": "academic.supervision.store",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\SupervisionController@storeEvaluation",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3,4"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "two-factor-challenge",
+        "name": "two-factor.login.store",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticatedSessionController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:two-factor"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "user/confirm-password",
+        "name": "password.confirm.store",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@store",
+        "middleware": ["web", "Illuminate\\Auth\\Middleware\\Authenticate:web"]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "user/confirmed-two-factor-authentication",
+        "name": "two-factor.confirm",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedTwoFactorAuthenticationController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "user/two-factor-authentication",
+        "name": "two-factor.enable",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\TwoFactorAuthenticationController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "POST",
+        "uri": "user/two-factor-recovery-codes",
+        "name": "two-factor.regenerate-recovery-codes",
+        "action": "Laravel\\Fortify\\Http\\Controllers\\RecoveryCodeController@store",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate:web",
+            "Illuminate\\Auth\\Middleware\\RequirePassword"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "groups/{group}",
+        "name": "academic.groups.update",
+        "action": "App\\Domains\\Supervision\\Http\\Controllers\\InternshipGroupController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "internship/settings",
+        "name": "academic.internship.settings.update",
+        "action": "App\\Domains\\Internship\\Http\\Controllers\\InternshipSettingController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "resource/{resource}",
+        "name": "resource.update",
+        "action": "App\\Domains\\Resources\\Http\\Controllers\\ResourceController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "settings/document/{document}",
+        "name": "settings.academic.document.update",
+        "action": "App\\Domains\\Documents\\Http\\Controllers\\DocumentSettingController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "App\\Shared\\Http\\Middleware\\EnsureUserType:1,2",
+            "App\\Shared\\Http\\Middleware\\EnsureAssignmentAccess",
+            "App\\Shared\\Http\\Middleware\\EnsureHasRole:1,2,3"
+        ]
+    },
+    {
+        "domain": null,
+        "method": "PUT",
+        "uri": "settings/password",
+        "name": "user-password.update",
+        "action": "App\\Domains\\Identity\\Http\\Controllers\\Settings\\PasswordController@update",
+        "middleware": [
+            "web",
+            "Illuminate\\Auth\\Middleware\\Authenticate",
+            "Illuminate\\Auth\\Middleware\\EnsureEmailIsVerified",
+            "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+        ]
+    }
 ]

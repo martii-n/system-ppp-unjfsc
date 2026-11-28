@@ -2,6 +2,7 @@
 
 namespace App\Domains\Identity\Http\Controllers\Settings;
 
+use App\Domains\Company\Models\Company;
 use App\Domains\Identity\Http\Requests\ProfileDeleteRequest;
 use App\Domains\Identity\Http\Requests\ProfileUpdateRequest;
 use App\Shared\Http\Controllers\Controller;
@@ -17,14 +18,21 @@ class ProfileController extends Controller
     /**
      * Show the user's profile settings page.
      */
-    public function edit(Request $request): Response
+    public function edit(Request $request): Response|RedirectResponse
     {
-        $user = $request->user()->load('person');
+        // Las cuentas de empresa tienen un apartado propio para editar sus datos.
+        if ($request->user()->type_user_id === 3) {
+            return to_route('company.profile.edit');
+        }
+
+        $user = $request->user()->loadMissing('person', 'company');
+        $profile = $user->profileOwner();
 
         return Inertia::render('identity/settings/profile', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
-            'profileData' => $user->person,
+            'profileData' => $profile,
+            'profileType' => $profile instanceof Company ? 'company' : 'person',
         ]);
     }
 

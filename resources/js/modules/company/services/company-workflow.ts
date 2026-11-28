@@ -1,3 +1,11 @@
+import { activate, show as showInvitation } from '@/routes/company-invitations';
+import { current } from '@/routes/company-validation';
+import { lookup } from '@/routes/company-validation/companies';
+import requests from '@/routes/company-validation/requests';
+import { WorkflowError, workflowApi } from '@/shared/lib/workflow-api';
+
+export { WorkflowError, workflowApi };
+
 export type CompanyData = {
     id?: number;
     ruc: string;
@@ -66,90 +74,22 @@ export type Invitation = {
     requires_activation: boolean;
     expires_at: string;
 };
-export class WorkflowError extends Error {
-    constructor(
-        message: string,
-        public status: number,
-        public errors: Record<string, string[]> = {},
-    ) {
-        super(message);
-    }
-}
-
-// Laravel web routes use the existing session and CSRF protection.
-export async function workflowApi<T>(
-    url: string,
-    method = 'GET',
-    data?: object | FormData,
-    signal?: AbortSignal,
-): Promise<T> {
-    const headers = new Headers({
-        Accept: 'application/json',
-        'X-Requested-With': 'XMLHttpRequest',
-    });
-    if (method !== 'GET') {
-        const cookie = document.cookie
-            .split('; ')
-            .find((part) => part.startsWith('XSRF-TOKEN='));
-        if (cookie)
-            headers.set(
-                'X-XSRF-TOKEN',
-                decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)),
-            );
-        else {
-            const token = document.querySelector<HTMLMetaElement>(
-                'meta[name="csrf-token"]',
-            )?.content;
-            if (token) headers.set('X-CSRF-TOKEN', token);
-        }
-    }
-    const multipart = data instanceof FormData;
-    if (data && !multipart) headers.set('Content-Type', 'application/json');
-    const response = await fetch(url, {
-        method,
-        headers,
-        credentials: 'same-origin',
-        signal,
-        body: data ? (multipart ? data : JSON.stringify(data)) : undefined,
-    });
-    const body = await response.json().catch(() => null);
-    if (!response.ok) {
-        const errors = body?.errors ?? {};
-        const first = Object.values(errors).flat()[0];
-        const fallback =
-            response.status === 419
-                ? 'Tu sesión venció. Recarga la página e inténtalo nuevamente.'
-                : response.status === 401
-                  ? 'Inicia sesión para continuar.'
-                  : 'No se pudo completar la operación.';
-        throw new WorkflowError(
-            typeof first === 'string' ? first : body?.message || fallback,
-            response.status,
-            errors,
-        );
-    }
-    return body as T;
-}
 export const workflow = {
     lookup: (ruc: string) =>
-        workflowApi<Lookup>(
-            `/api/company-validation/companies/${encodeURIComponent(ruc)}`,
-        ),
+        workflowApi<Lookup>(lookup(encodeURIComponent(ruc)).url),
     current: (signal?: AbortSignal) =>
         workflowApi<{ data: CompanyRequest | null }>(
-            '/api/company-validation/current',
+            current.url(),
             'GET',
             undefined,
             signal,
         ),
     show: (id: number) =>
-        workflowApi<{ data: CompanyRequest }>(
-            `/api/company-validation/requests/${id}`,
-        ),
+        workflowApi<{ data: CompanyRequest }>(requests.show(id).url),
     submit: (data: FormData, id?: number) => {
         if (id) data.set('_method', 'PATCH');
         return workflowApi<{ data: CompanyRequest }>(
-            `/api/company-validation/requests${id ? `/${id}` : ''}`,
+            id ? requests.resubmit(id).url : requests.store().url,
             'POST',
             data,
         );
@@ -159,44 +99,38 @@ export const workflow = {
             data: CompanyRequest[];
             meta: { current_page: number; last_page: number };
         }>(
-            `/api/company-validation/requests?${query}`,
+            `${requests.index().url}${query ? `?${query}` : ''}`,
             'GET',
             undefined,
             signal,
         ),
     review: (id: number, decision: string, comment: string) =>
         workflowApi<{ data: CompanyRequest }>(
-            `/api/company-validation/requests/${id}/review`,
+            requests.review(id).url,
             'PATCH',
-            { decision, comment },
+            {
+                decision,
+                comment,
+            },
         ),
     resend: (id: number) =>
-        workflowApi<{ data: CompanyRequest }>(
-            `/api/company-validation/requests/${id}/resend`,
-            'POST',
-        ),
+        workflowApi<{ data: CompanyRequest }>(requests.resend(id).url, 'POST'),
     decide: (id: number, decision: string, comment: string) =>
         workflowApi<{ data: CompanyRequest }>(
-            `/api/company-validation/requests/${id}/decision`,
+            requests.decision(id).url,
             'PATCH',
             { decision, comment },
-        ),
-    placement: (data: object) =>
-        workflowApi<{ internship_id: number; can_upload_documents: boolean }>(
-            '/api/company-validation/placement',
-            'POST',
-            data,
         ),
     invitation: (token: string, signal?: AbortSignal) =>
         workflowApi<{ data: Invitation }>(
-            `/api/company-invitations/${encodeURIComponent(token)}`,
+            showInvitation(encodeURIComponent(token)).url,
             'GET',
             undefined,
             signal,
         ),
     activate: (token: string, data: object) =>
         workflowApi<{ next_url: string }>(
-            `/api/company-invitations/${encodeURIComponent(token)}/activate`,
+            activate(encodeURIComponent(token)).url,
             'POST',
             data,
         ),

@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { LayoutGrid } from 'lucide-react';
 
+import { useJobBoardMenuBadge } from '@/modules/jobboard/hooks/use-menu-badge';
 import { dashboard } from '@/routes';
 import { NavFooter } from '@/shared/components/layout/nav-footer';
 import { NavMain } from '@/shared/components/layout/nav-main';
@@ -21,31 +22,37 @@ import {
     COMPANY_NAV,
     FOOTER_NAV,
 } from '@/shared/config/navigation';
+import type { NavSection } from '@/shared/config/navigation';
 import type { NavItem } from '@/shared/types';
 import AppLogo from '../app-logo';
 
 export function AppSidebar() {
     const { auth, role } = usePage().props;
+    const showJobBoardBadge = useJobBoardMenuBadge();
 
     const userType = auth?.user?.type || 'DEFAULT';
     const userTypeId = auth?.user?.type_id || 0;
 
-    // Usamos directamente las constantes importadas en el objeto
-    const menuSelection: Record<string, NavItem[]> = {
+    const menuSelection: Record<string, NavSection[]> = {
         Administrador: ADMIN_NAV,
         Académico: ACADEMIC_NAV,
         Empresa: COMPANY_NAV,
     };
 
-    const mainNavItems = menuSelection[userType] || [
+    const mainSections: NavSection[] = menuSelection[userType] || [
         {
-            title: 'Panel',
-            href: dashboard(),
-            icon: LayoutGrid,
+            id: 'main',
+            items: [
+                {
+                    title: 'Panel',
+                    href: dashboard(),
+                    icon: LayoutGrid,
+                },
+            ],
         },
     ];
 
-    // Asumiendo que NavItem es tu interfaz
+    // Filtra los ítems por rol, incluyendo los submenús anidados.
     const filterItems = (items: NavItem[], userRole: number): NavItem[] => {
         return items
             .filter((item) => !item.roles || item.roles.includes(userRole))
@@ -66,6 +73,24 @@ export function AppSidebar() {
         return item.userTypes.includes(userTypeId);
     });
 
+    const withJobBoardBadge = (items: NavItem[]): NavItem[] =>
+        items.map((item) => ({
+            ...item,
+            badge:
+                item.title === 'Bolsa laboral' && !showJobBoardBadge
+                    ? undefined
+                    : item.badge,
+            items: item.items ? withJobBoardBadge(item.items) : item.items,
+        }));
+
+    // Filtra cada sección por rol y descarta las que se quedan vacías.
+    const visibleSections: NavSection[] = mainSections
+        .map((section) => ({
+            ...section,
+            items: withJobBoardBadge(filterItems(section.items, role ?? 0)),
+        }))
+        .filter((section) => section.items.length > 0);
+
     return (
         <Sidebar collapsible="icon" variant="sidebar">
             <SidebarHeader>
@@ -81,7 +106,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={filterItems(mainNavItems, role ?? 0)} />
+                <NavMain sections={visibleSections} />
             </SidebarContent>
 
             <SidebarFooter>

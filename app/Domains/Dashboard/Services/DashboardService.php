@@ -4,6 +4,7 @@ namespace App\Domains\Dashboard\Services;
 
 use App\Domains\Academic\Models\School;
 use App\Domains\Academic\Models\Section;
+use App\Domains\Academic\Models\Semester;
 use App\Domains\Company\Enums\CompanyRequestState;
 use App\Domains\Company\Models\Company;
 use App\Domains\Company\Models\CompanyValidationRequest;
@@ -11,10 +12,17 @@ use App\Domains\Documents\Models\Document;
 use App\Domains\Identity\Models\Assignment;
 use App\Domains\Identity\Models\FailedLogin;
 use App\Domains\Identity\Models\Person;
+use App\Domains\Identity\Models\TypeUser;
 use App\Domains\Identity\Models\User;
 use App\Domains\Internship\Models\Placement;
+use App\Domains\JobBoard\Enums\CandidateStatus;
+use App\Domains\JobBoard\Enums\VacancyStatus;
+use App\Domains\JobBoard\Models\Vacancy;
+use App\Domains\JobBoard\Models\VacancyCandidate;
+use App\Domains\JobBoard\Models\VacancyView;
 use App\Domains\Notifications\Models\Notification;
 use App\Domains\Notifications\Models\NotificationRecipient;
+use App\Domains\Resources\Models\Resource as ResourceFile;
 use App\Domains\Supervision\Enums\PracticeSubmissionStatus;
 use App\Domains\Supervision\Enums\PracticeSubmissionType;
 use App\Domains\Supervision\Models\Evaluation;
@@ -42,6 +50,10 @@ class DashboardService
             return $this->superAdmin();
         }
 
+        if ($user->type_user_id === 3) {
+            return $this->company($user);
+        }
+
         $assignment = Assignment::with('section', 'semester')
             ->whereKey(session('assignment_id'))
             ->where('user_id', $user->id)
@@ -56,16 +68,370 @@ class DashboardService
         };
     }
 
+    /**
+     * Panel de la empresa: datos de la cuenta, vacantes, candidatos y
+     * solicitudes de estudiantes que esperan su decisión.
+     */
+    public function company(User $user): array
+    {
+        $company = Company::query()
+            ->where('account_user_id', $user->id)
+            ->where('status', 1)
+            ->first();
+
+        if (! $company) {
+            return $this->emptyCompanyDashboard();
+        }
+
+        $monthStart = now()->startOfMonth();
+
+        $vacancyQuery = Vacancy::query()->where('company_id', $company->id);
+        $vacancyIds = (clone $vacancyQuery)->pluck('id');
+
+        $candidateQuery = VacancyCandidate::query()->whereIn('vacancy_id', $vacancyIds);
+        $requestsQuery = CompanyValidationRequest::query()->where('company_id', $company->id);
+
+        $vacancies = [
+            'total' => (clone $vacancyQuery)->count(),
+            'published' => (clone $vacancyQuery)->where('status', VacancyStatus::PUBLISHED->value)->count(),
+            'draft' => (clone $vacancyQuery)->where('status', VacancyStatus::DRAFT->value)->count(),
+            'pendingReview' => (clone $vacancyQuery)->where('status', VacancyStatus::PENDING_REVIEW->value)->count(),
+            'observed' => (clone $vacancyQuery)->where('status', VacancyStatus::OBSERVED->value)->count(),
+            'closed' => (clone $vacancyQuery)->where('status', VacancyStatus::CLOSED->value)->count(),
+            'thisMonth' => (clone $vacancyQuery)->where('created_at', '>=', $monthStart)->count(),
+            'positions' => (int) (clone $vacancyQuery)->where('status', VacancyStatus::PUBLISHED->value)->sum('positions_count'),
+            'views' => VacancyView::query()->whereIn('vacancy_id', $vacancyIds)->count(),
+        ];
+
+        $candidates = [
+            'total' => (clone $candidateQuery)->count(),
+            'proposed' => (clone $candidateQuery)->where('status', CandidateStatus::PROPOSED->value)->count(),
+            'contacted' => (clone $candidateQuery)->where('status', CandidateStatus::CONTACTED->value)->count(),
+            'hired' => (clone $candidateQuery)->where('status', CandidateStatus::HIRED->value)->count(),
+            'discarded' => (clone $candidateQuery)->where('status', CandidateStatus::DISCARDED->value)->count(),
+        ];
+
+        $requests = [
+            'total' => (clone $requestsQuery)->count(),
+            'awaitingCompany' => (clone $requestsQuery)->where('state', CompanyRequestState::AWAITING_COMPANY->value)->count(),
+            'accepted' => (clone $requestsQuery)->where('state', CompanyRequestState::ACCEPTED->value)->count(),
+            'declined' => (clone $requestsQuery)->where('state', CompanyRequestState::DECLINED->value)->count(),
+            'thisMonth' => (clone $requestsQuery)->where('created_at', '>=', $monthStart)->count(),
+        ];
+
+        $profile = $this->companyProfileCompleteness($company);
+
+        $recentVacancies = (clone $vacancyQuery)
+            ->withCount(['candidates', 'views'])
+            ->latest('updated_at')
+            ->limit(5)
+            ->get()
+            ->map(fn (Vacancy $vacancy) => [
+                'id' => $vacancy->id,
+                'title' => $vacancy->title,
+                'status' => $vacancy->status->value,
+                'status_label' => $vacancy->status->label(),
+                'type_label' => $vacancy->type->label(),
+                'modality_label' => $vacancy->modality->label(),
+                'positions_count' => $vacancy->positions_count,
+                'candidates_count' => $vacancy->candidates_count,
+                'views_count' => $vacancy->views_count,
+                'published_at' => $vacancy->published_at?->toIso8601String(),
+                'updated_at' => $vacancy->updated_at?->toIso8601String(),
+                'deadline_at' => $vacancy->deadline_at?->toIso8601String(),
+            ])
+            ->values()
+            ->all();
+
+        $recentRequests = (clone $requestsQuery)
+            ->with(['assignment.user.person', 'assignment.section.school'])
+            ->latest('updated_at')
+            ->limit(5)
+            ->get()
+            ->map(fn (CompanyValidationRequest $item) => [
+                'id' => $item->id,
+                'student' => $this->personName($item->assignment?->user?->person)
+                    ?: ($item->company_data['name'] ?? 'Estudiante'),
+                'school' => $item->assignment?->section?->school?->name,
+                'state' => $item->state->value,
+                'state_label' => $this->companyRequestStateLabel($item->state),
+                'updated_at' => $item->updated_at?->toIso8601String(),
+            ])
+            ->values()
+            ->all();
+
+        return [
+            'company' => [
+                'id' => $company->id,
+                'name' => $company->name,
+                'ruc' => $company->ruc,
+                'razon' => $company->razon,
+                'address' => $company->address,
+                'phone' => $company->phone,
+                'email' => $company->email,
+                'website' => $company->website,
+                'representative_name' => $company->representative_name,
+                'representative_phone' => $company->representative_phone,
+                'logo_url' => $this->companyLogoUrl($company),
+                'activated_at' => $company->activated_at?->toIso8601String(),
+            ],
+            'profile' => $profile,
+            'vacancies' => $vacancies,
+            'candidates' => $candidates,
+            'requests' => $requests,
+            'recentVacancies' => $recentVacancies,
+            'recentRequests' => $recentRequests,
+            'tasks' => $this->companyTasks($profile, $vacancies, $candidates, $requests),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function emptyCompanyDashboard(): array
+    {
+        return [
+            'company' => null,
+            'profile' => ['percent' => 0, 'completed' => 0, 'total' => 8, 'missing' => []],
+            'vacancies' => [
+                'total' => 0, 'published' => 0, 'draft' => 0, 'pendingReview' => 0,
+                'observed' => 0, 'closed' => 0, 'thisMonth' => 0, 'positions' => 0, 'views' => 0,
+            ],
+            'candidates' => ['total' => 0, 'proposed' => 0, 'contacted' => 0, 'hired' => 0, 'discarded' => 0],
+            'requests' => ['total' => 0, 'awaitingCompany' => 0, 'accepted' => 0, 'declined' => 0, 'thisMonth' => 0],
+            'recentVacancies' => [],
+            'recentRequests' => [],
+            'tasks' => [],
+        ];
+    }
+
+    /**
+     * @return array{percent: int, completed: int, total: int, missing: array<int, string>}
+     */
+    private function companyProfileCompleteness(Company $company): array
+    {
+        $fields = [
+            'razon' => 'Razón social',
+            'name' => 'Nombre comercial',
+            'address' => 'Dirección legal',
+            'phone' => 'Teléfono',
+            'email' => 'Correo',
+            'website' => 'Sitio web',
+            'representative_name' => 'Representante',
+            'representative_phone' => 'Teléfono del representante',
+        ];
+
+        $values = [
+            'razon' => $company->razon,
+            'name' => $company->name,
+            'address' => $company->address,
+            'phone' => $company->phone,
+            'email' => $company->email,
+            'website' => $company->website,
+            'representative_name' => $company->representative_name,
+            'representative_phone' => $company->representative_phone,
+        ];
+
+        $missing = collect($values)
+            ->filter(fn ($value) => blank($value))
+            ->keys()
+            ->map(fn (string $key) => $fields[$key])
+            ->values()
+            ->all();
+
+        return [
+            'percent' => $this->percent(count($values) - count($missing), count($values)),
+            'completed' => count($values) - count($missing),
+            'total' => count($values),
+            'missing' => $missing,
+        ];
+    }
+
+    /**
+     * @param  array{percent: int, completed: int, total: int, missing: array<int, string>}  $profile
+     * @param  array<string, int>  $vacancies
+     * @param  array<string, int>  $candidates
+     * @param  array<string, int>  $requests
+     * @return array<int, array{title: string, detail: string, href: string, priority: string}>
+     */
+    private function companyTasks(array $profile, array $vacancies, array $candidates, array $requests): array
+    {
+        $tasks = [];
+
+        if ($profile['percent'] < 100) {
+            $tasks[] = [
+                'title' => 'Completa el perfil de tu empresa',
+                'detail' => 'Faltan: '.implode(', ', array_slice($profile['missing'], 0, 3)),
+                'href' => route('company.profile.edit'),
+                'priority' => 'medium',
+            ];
+        }
+
+        if ($vacancies['total'] === 0) {
+            $tasks[] = [
+                'title' => 'Publica tu primera vacante',
+                'detail' => 'Los docentes titulares podrán proponer estudiantes de su sección.',
+                'href' => route('company.jobboard.create'),
+                'priority' => 'high',
+            ];
+        }
+
+        if ($vacancies['observed'] > 0) {
+            $tasks[] = [
+                'title' => 'Corrige tus vacantes observadas',
+                'detail' => $vacancies['observed'].' vacante(s) requieren cambios para publicarse.',
+                'href' => route('company.jobboard.index'),
+                'priority' => 'high',
+            ];
+        }
+
+        if ($requests['awaitingCompany'] > 0) {
+            $tasks[] = [
+                'title' => 'Responde las solicitudes de estudiantes',
+                'detail' => $requests['awaitingCompany'].' solicitud(es) esperan tu decisión.',
+                'href' => route('company.requests'),
+                'priority' => 'high',
+            ];
+        }
+
+        if ($candidates['proposed'] > 0) {
+            $tasks[] = [
+                'title' => 'Revisa los candidatos propuestos',
+                'detail' => $candidates['proposed'].' candidato(s) propuestos por los docentes.',
+                'href' => route('company.jobboard.index'),
+                'priority' => 'medium',
+            ];
+        }
+
+        if ($vacancies['pendingReview'] > 0) {
+            $tasks[] = [
+                'title' => 'Vacantes en revisión',
+                'detail' => $vacancies['pendingReview'].' vacante(s) esperando aprobación académica.',
+                'href' => route('company.jobboard.index'),
+                'priority' => 'low',
+            ];
+        }
+
+        $order = ['high' => 0, 'medium' => 1, 'low' => 2];
+        usort($tasks, fn (array $a, array $b) => $order[$a['priority']] <=> $order[$b['priority']]);
+
+        return array_slice($tasks, 0, 5);
+    }
+
+    private function companyRequestStateLabel(CompanyRequestState $state): string
+    {
+        return match ($state) {
+            CompanyRequestState::PENDING_REVIEW => 'Pendiente de revisión',
+            CompanyRequestState::OBSERVED => 'Observada por el docente',
+            CompanyRequestState::REJECTED => 'Rechazada por el docente',
+            CompanyRequestState::AWAITING_COMPANY => 'Esperando tu respuesta',
+            CompanyRequestState::ACCEPTED => 'Estudiante aceptado',
+            CompanyRequestState::DECLINED => 'Estudiante rechazado',
+        };
+    }
+
+    private function companyLogoUrl(Company $company): ?string
+    {
+        $path = $company->path_photo;
+
+        if (! $path) {
+            return null;
+        }
+
+        if (str_starts_with($path, 'http') || str_starts_with($path, '/storage/')) {
+            return $path;
+        }
+
+        return Storage::disk('public')->url($path);
+    }
+
     public function superAdmin(): array
     {
         $users = User::count();
         $failedToday = FailedLogin::where('created_at', '>=', today())->count();
         $lockoutsToday = FailedLogin::where('created_at', '>=', today())->where('locked_out', true)->count();
 
+        $semester = Semester::getActiveSemester();
+        $semesterId = $semester?->id;
+        $monthStart = now()->startOfMonth();
+
+        $students = Assignment::query()
+            ->where('role_id', Role::ESTUDIANTE->value)
+            ->where('status', 1)
+            ->when($semesterId, fn ($query) => $query->where('semester_id', $semesterId));
+        $studentIds = (clone $students)->pluck('id');
+
+        $teachers = Assignment::query()
+            ->whereIn('role_id', [Role::DTITULAR->value, Role::DSUPERVISOR->value])
+            ->where('status', 1)
+            ->when($semesterId, fn ($query) => $query->where('semester_id', $semesterId));
+
+        $placements = Placement::query()->whereIn('assignment_id', $studentIds);
+        $studentsWithPlacement = (clone $placements)->distinct()->count('assignment_id');
+        $studentsWithSupervisor = StudentGroup::query()
+            ->whereIn('student_assignment_id', (clone $placements)->select('assignment_id'))
+            ->where('status', 1)
+            ->distinct()
+            ->count('student_assignment_id');
+
+        $pendingDocuments = Document::query()
+            ->where('approval_status', 2)
+            ->where('status', 1)
+            ->whereIn('uploaded_by', $studentIds)
+            ->count();
+
+        $pendingCompanies = CompanyValidationRequest::query()
+            ->whereIn('state', [CompanyRequestState::PENDING_REVIEW, CompanyRequestState::OBSERVED])
+            ->when($semesterId, fn ($query) => $query->where('semester_id', $semesterId))
+            ->count();
+
+        $pendingSubmissions = PracticeSubmission::query()
+            ->whereIn('assignment_id', $studentIds)
+            ->where('approval_status', 2)
+            ->count();
+
+        $pendingVacancies = Vacancy::query()
+            ->where('status', VacancyStatus::PENDING_REVIEW)
+            ->when($semesterId, fn ($query) => $query->where('semester_id', $semesterId))
+            ->count();
+
+        $publishedVacancies = Vacancy::query()
+            ->where('status', VacancyStatus::PUBLISHED)
+            ->when($semesterId, fn ($query) => $query->where('semester_id', $semesterId))
+            ->count();
+
+        $resources = ResourceFile::query()
+            ->where('status', 1)
+            ->when($semesterId, fn ($query) => $query->where(function ($query) use ($semesterId) {
+                $query->where('semester_id', $semesterId)->orWhereNull('semester_id');
+            }))
+            ->count();
+
+        $operations = [
+            'students' => [
+                'total' => $studentIds->count(),
+                'thisMonth' => (clone $students)->where('created_at', '>=', $monthStart)->count(),
+            ],
+            'teachers' => [
+                'total' => (clone $teachers)->count(),
+            ],
+            'internships' => [
+                'total' => $studentsWithPlacement,
+                'withSupervisorPercent' => $this->percent($studentsWithSupervisor, $studentsWithPlacement),
+            ],
+            'pendingDocuments' => $pendingDocuments,
+            'pendingCompanies' => $pendingCompanies,
+            'pendingSubmissions' => $pendingSubmissions,
+            'pendingVacancies' => $pendingVacancies,
+            'publishedVacancies' => $publishedVacancies,
+            'resources' => $resources,
+        ];
+
         return [
+            'semester' => $semester?->code,
             'companies' => [
                 'total' => Company::count(),
-                'thisMonth' => Company::where('created_at', '>=', now()->startOfMonth())->count(),
+                'thisMonth' => Company::where('created_at', '>=', $monthStart)->count(),
             ],
             'users' => [
                 'total' => $users,
@@ -75,10 +441,98 @@ class DashboardService
                 'failedToday' => $failedToday,
                 'lockoutsToday' => $lockoutsToday,
             ],
+            'operations' => $operations,
+            'usersByType' => TypeUser::query()
+                ->withCount('users')
+                ->orderByDesc('users_count')
+                ->get()
+                ->map(fn (TypeUser $type) => [
+                    'name' => $type->name,
+                    'total' => $type->users_count,
+                    'percent' => $this->percent($type->users_count, $users),
+                ])
+                ->values()
+                ->all(),
+            'bySchool' => $this->studentsBySchool($semesterId, null),
+            'recentUsers' => User::query()
+                ->with(['typeUser', 'person'])
+                ->latest('id')
+                ->limit(5)
+                ->get()
+                ->map(fn (User $user) => [
+                    'id' => $user->id,
+                    'name' => $this->personName($user->person) ?: $user->name,
+                    'email' => $user->email,
+                    'type' => $user->typeUser?->name,
+                    'created_at' => $user->created_at?->toIso8601String(),
+                ])
+                ->values()
+                ->all(),
+            'tasks' => $this->superAdminTasks($operations),
             'storage' => $this->storageUsage(),
             'server' => $this->serverLoad(),
             'recentActions' => $this->recentActions(),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $operations
+     * @return array<int, array{title: string, detail: string, href: string, priority: string}>
+     */
+    private function superAdminTasks(array $operations): array
+    {
+        $tasks = [];
+
+        $push = function (string $title, string $detail, string $href, string $priority) use (&$tasks) {
+            $tasks[] = compact('title', 'detail', 'href', 'priority');
+        };
+
+        if ($operations['pendingDocuments'] > 0) {
+            $push(
+                'Documentos de expediente por revisar',
+                $operations['pendingDocuments'].' documento(s) esperando validación.',
+                '/dossiers/student',
+                'high',
+            );
+        }
+
+        if ($operations['pendingSubmissions'] > 0) {
+            $push(
+                'Planes e informes en revisión',
+                $operations['pendingSubmissions'].' entrega(s) pendientes de calificación.',
+                '/supervision/validation',
+                'high',
+            );
+        }
+
+        if ($operations['pendingVacancies'] > 0) {
+            $push(
+                'Vacantes de la bolsa por revisar',
+                $operations['pendingVacancies'].' vacante(s) esperando aprobación.',
+                '/bolsa/administracion',
+                'medium',
+            );
+        }
+
+        if ($operations['pendingCompanies'] > 0) {
+            $push(
+                'Solicitudes de empresa pendientes',
+                $operations['pendingCompanies'].' solicitud(es) en revisión u observadas.',
+                '/internship/validation',
+                'medium',
+            );
+        }
+
+        if ($operations['students']['thisMonth'] > 0) {
+            $push(
+                'Nuevos estudiantes este mes',
+                $operations['students']['thisMonth'].' asignación(es) registradas en el mes.',
+                '/students',
+                'low',
+            );
+        }
+
+        return $tasks;
     }
 
     public function admin(Assignment $assignment): array
@@ -256,6 +710,13 @@ class DashboardService
             ->values()
             ->all();
 
+        // Currículum del estudiante (se guarda en su expediente).
+        $cvDocument = $dossierDocuments
+            ->filter(fn (Document $document) => $document->documentType?->code === 'cv')
+            ->sortByDesc('id')
+            ->first();
+        $cvUploaded = $cvDocument !== null;
+
         // Documentos de formalización.
         $placementDocuments = $placement?->documents ?? collect();
 
@@ -267,8 +728,18 @@ class DashboardService
             ->values()
             ->all();
 
+        // Anexos 1-3 de la práctica.
+        $annexItems = collect([
+            ['code' => 'anexo_1', 'title' => 'Anexo 1'],
+            ['code' => 'anexo_2', 'title' => 'Anexo 2'],
+            ['code' => 'anexo_3', 'title' => 'Anexo 3'],
+        ])->map(fn (array $item) => $this->studentDocument($item, $placementDocuments))
+            ->values()
+            ->all();
+
         $approvedDossier = collect($dossierItems)->where('status', 1)->count();
         $approvedPlacementDocs = collect($placementItems)->where('status', 1)->count();
+        $approvedAnnexes = collect($annexItems)->where('status', 1)->count();
 
         // Entregas de plan e informe, con la última vigente por tipo.
         $canUpload = app(\App\Domains\Company\Services\CompanyAcceptanceService::class)
@@ -386,7 +857,19 @@ class DashboardService
                 'percent' => $this->percent($approvedDossier, count($dossierItems)),
                 'items' => $dossierItems,
             ],
+            'cv' => [
+                'uploaded' => $cvUploaded,
+                'updated_at' => $cvDocument?->updated_at?->toIso8601String(),
+                'file_url' => $cvDocument?->signedFileUrl(),
+            ],
             'formalization' => $formalization,
+            'annexes' => [
+                'approved' => $approvedAnnexes,
+                'uploaded' => collect($annexItems)->where('status', '!=', 0)->count(),
+                'total' => count($annexItems),
+                'percent' => $this->percent($approvedAnnexes, count($annexItems)),
+                'items' => $annexItems,
+            ],
             'practice' => $practice,
             'submissions' => $submissionItems,
             'supervision' => [
@@ -413,6 +896,7 @@ class DashboardService
                 $placementItems,
                 $submissionItems,
                 $canUpload,
+                $cvUploaded,
             ),
         ];
     }
@@ -638,12 +1122,17 @@ class DashboardService
         array $placementItems,
         array $submissions,
         bool $canUpload,
+        bool $cvUploaded,
     ): array {
         $tasks = [];
 
         $push = function (string $title, string $detail, string $href, string $priority) use (&$tasks) {
             $tasks[] = compact('title', 'detail', 'href', 'priority');
         };
+
+        if (! $cvUploaded) {
+            $push('Sube tu CV', 'Adjunta tu currículum para completar tu perfil de prácticas.', '/cv', 'high');
+        }
 
         if (! $placement) {
             if (! $request) {
@@ -828,12 +1317,13 @@ class DashboardService
             ->all();
     }
 
-    private function studentsBySchool(int $semesterId, ?int $facultyId): array
+    private function studentsBySchool(?int $semesterId, ?int $facultyId): array
     {
         return School::query()
             ->when($facultyId, fn ($q) => $q->where('faculty_id', $facultyId))
             ->withCount([
-                'sections as students_count' => fn ($q) => $q->where('sections.semester_id', $semesterId)
+                'sections as students_count' => fn ($q) => $q
+                    ->when($semesterId, fn ($q) => $q->where('sections.semester_id', $semesterId))
                     ->join('assignments', 'assignments.section_id', '=', 'sections.id')
                     ->where('assignments.role_id', Role::ESTUDIANTE->value)
                     ->where('assignments.status', 1),
@@ -859,6 +1349,10 @@ class DashboardService
             'PLACEMENT_DOCUMENT_VALIDATION' => 'Documento de práctica revisado',
             'PLACEMENT_FINALIZED' => 'Formalización de práctica aprobada',
             'PRACTICE_REVIEW' => 'Plan o informe calificado',
+            'VACANCY_SUBMITTED' => 'Vacante enviada a revisión',
+            'VACANCY_REVIEWED' => 'Vacante revisada',
+            'VACANCY_PUBLISHED' => 'Vacante publicada',
+            'CANDIDATE_PROPOSED' => 'Candidato propuesto',
         ];
 
         return Notification::latest('id')->limit(5)->get()

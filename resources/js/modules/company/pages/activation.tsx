@@ -1,11 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { logout } from '@/routes';
+import company from '@/routes/company';
 import AppLogoIcon from '@/shared/components/app-logo-icon';
 import PasswordInput from '@/shared/components/password-input';
 import PasswordStrength from '@/shared/components/password-strength';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
-import { Field, WorkflowErrors } from '../components/student-workflow';
+import { Field, WorkflowErrors } from '../components/workflow-ui';
 import { workflow, type Invitation } from '../services/company-workflow';
 
 export default function CompanyActivation() {
@@ -104,7 +106,7 @@ export default function CompanyActivation() {
                         </div>
                         {!invitation.requires_activation ? (
                             <Button asChild>
-                                <Link href="/empresa/solicitudes">
+                                <Link href={company.requests.url()}>
                                     Ingresar para revisar solicitudes
                                 </Link>
                             </Button>
@@ -114,7 +116,7 @@ export default function CompanyActivation() {
                                 cuenta empresarial.{' '}
                                 <Link
                                     className="text-primary underline"
-                                    href="/logout"
+                                    href={logout().url}
                                     method="post"
                                     as="button"
                                 >

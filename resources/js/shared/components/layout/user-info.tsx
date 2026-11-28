@@ -1,3 +1,4 @@
+import storage from '@/routes/storage';
 import {
     Avatar,
     AvatarFallback,
@@ -20,7 +21,7 @@ export function UserInfo({
         if (!path) return undefined;
         if (path.startsWith('http') || path.startsWith('/storage/'))
             return path;
-        return `/storage/${path}`;
+        return storage.local(path).url;
     };
 
     return (
@@ -35,7 +36,10 @@ export function UserInfo({
                 </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">
+                <span
+                    className="truncate font-medium"
+                    title={user.profile_name}
+                >
                     {user.profile_name}
                 </span>
                 {showEmail && (

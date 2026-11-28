@@ -1,17 +1,18 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-    AlertCircle,
-    CheckCircle2,
     Clock,
     FileText,
     ShieldCheck,
     FileCheck,
-    Info,
+    ListChecks,
     Lock as LockIcon,
 } from 'lucide-react';
 import type { DocumentFile } from '@/modules/documents/types';
 import { Badge } from '@/shared/components/ui/badge';
 import { SectionCard } from '@/shared/components/ui/section-card';
+import { cn } from '@/shared/lib/utils';
+
+import { getDocumentStatusMeta } from '../status';
 
 export interface RequirementItem {
     code: string;
@@ -28,6 +29,9 @@ export interface RequirementsListProps {
     onSelectType: (index: number) => void;
     previewEnabled: boolean;
     onTogglePreview: () => void;
+    isLoading?: boolean;
+    /** Sombra mínima de la tarjeta; opt-in para no alterar otras pantallas. */
+    elevated?: boolean;
 }
 
 export const getIcon = (code: string) => {
@@ -41,82 +45,72 @@ export const getIcon = (code: string) => {
     return icons[code] || FileText;
 };
 
-const statusConfig: Record<
-    number,
-    {
-        label: string;
-        icon: LucideIcon;
-        className: string;
-        badgeClass: string;
-    }
-> = {
-    0: {
-        label: 'Sin iniciar',
-        icon: Info,
-        className: 'text-muted-foreground',
-        badgeClass: 'bg-muted/60 text-muted-foreground border-transparent',
-    },
-    1: {
-        label: 'Aprobado',
-        icon: CheckCircle2,
-        className: 'text-green-600',
-        badgeClass: 'bg-green-500/10 text-green-700 border-green-200',
-    },
-    2: {
-        label: 'Pendiente',
-        icon: Clock,
-        className: 'text-amber-600',
-        badgeClass: 'bg-amber-500/10 text-amber-700 border-amber-200',
-    },
-    3: {
-        label: 'Observado',
-        icon: AlertCircle,
-        className: 'text-red-600',
-        badgeClass: 'bg-red-500/10 text-red-700 border-red-200',
-    },
-};
-
 export default function RequirementsList({
     requirements,
     selectedType,
     onSelectType,
     previewEnabled,
     onTogglePreview,
+    isLoading = false,
+    elevated = false,
 }: RequirementsListProps) {
     if (!requirements || requirements.length === 0)
         return (
-            <SectionCard className="flex items-center justify-center py-8 text-sm text-muted-foreground italic">
-                Cargando requisitos...
+            <SectionCard
+                elevated={elevated}
+                className="flex items-center justify-center py-8 text-sm text-muted-foreground italic"
+            >
+                {isLoading
+                    ? 'Cargando requisitos...'
+                    : 'Sin requisitos configurados.'}
             </SectionCard>
         );
 
     return (
-        <SectionCard>
-            <SectionCard.Header
-                title="Archivos requeridos"
-                description="Selecciona un archivo para gestionar"
-            />
+        <SectionCard elevated={elevated}>
+            <SectionCard.Header>
+                <div className="flex items-center gap-3">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/50">
+                        <ListChecks className="size-4 text-muted-foreground" />
+                    </div>
+
+                    <div className="min-w-0">
+                        <h3 className="text-sm leading-none font-semibold tracking-tight">
+                            Archivos requeridos
+                        </h3>
+                        <p className="mt-1 truncate text-xs text-muted-foreground">
+                            Selecciona un archivo para gestionar
+                        </p>
+                    </div>
+                </div>
+            </SectionCard.Header>
             <SectionCard.Body className="space-y-2">
                 {requirements.map((req, idx) => {
                     const isActive = selectedType === idx;
-                    const cfg =
-                        statusConfig[req.status > 3 ? 3 : req.status] ??
-                        statusConfig[0];
+                    const cfg = getDocumentStatusMeta(req.status);
                     const Icon = getIcon(req.code);
                     return (
                         <button
                             key={req.code}
                             onClick={() => onSelectType(idx)}
                             disabled={req.locked}
-                            className={`inline-flex h-10 w-full items-center justify-between rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap ring-offset-background transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
+                            className={cn(
+                                'inline-flex h-10 w-full items-center justify-between rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap ring-offset-background transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none',
                                 isActive
                                     ? 'bg-primary text-primary-foreground hover:bg-primary'
-                                    : 'text-muted-foreground hover:bg-muted/50 hover:text-accent-foreground'
-                            } ${req.locked ? 'cursor-not-allowed opacity-50 grayscale' : ''}`}
+                                    : 'text-muted-foreground hover:bg-muted/50 hover:text-accent-foreground',
+                                req.locked &&
+                                    'cursor-not-allowed opacity-50 grayscale',
+                            )}
                         >
                             <div className="flex items-center">
                                 <Icon
-                                    className={`mr-2 h-4 w-4 shrink-0 ${isActive && !req.locked ? 'text-primary-foreground' : 'text-muted-foreground'}`}
+                                    className={cn(
+                                        'mr-2 h-4 w-4 shrink-0',
+                                        isActive && !req.locked
+                                            ? 'text-primary-foreground'
+                                            : 'text-muted-foreground',
+                                    )}
                                 />
                                 <span className="max-w-[150px] truncate text-xs">
                                     {req.title}
@@ -125,7 +119,12 @@ export default function RequirementsList({
                             <div className="flex items-center gap-2">
                                 <Badge
                                     variant="outline"
-                                    className={`h-4 shrink-0 px-1.5 text-[9px] font-bold ${cfg.badgeClass}`}
+                                    className={cn(
+                                        'h-5 shrink-0 px-1.5 text-xs font-bold',
+                                        isActive && !req.locked
+                                            ? 'border-white/30 bg-white/20 text-primary-foreground'
+                                            : cfg.badge,
+                                    )}
                                 >
                                     {cfg.label}
                                 </Badge>
@@ -147,12 +146,12 @@ export default function RequirementsList({
                 <button
                     id="preview-toggle"
                     onClick={onTogglePreview}
-                    className={`inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors ${
+                    className={`inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 motion-reduce:transition-none ${
                         previewEnabled ? 'bg-primary' : 'bg-input'
                     }`}
                 >
                     <span
-                        className={`pointer-events-none block h-4 w-4 rounded-full bg-background shadow-lg transition-transform ${
+                        className={`pointer-events-none block h-4 w-4 rounded-full bg-background shadow-lg transition-transform duration-200 motion-reduce:transition-none ${
                             previewEnabled ? 'translate-x-4' : 'translate-x-0'
                         }`}
                     />

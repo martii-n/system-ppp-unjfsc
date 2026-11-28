@@ -2,21 +2,27 @@ import {
     Archive,
     BadgeCheck,
     BookMarked,
-    BookOpen,
     Boxes,
-    Briefcase,
+    BriefcaseBusiness,
     Building2,
-    ClipboardCheck,
+    CalendarRange,
+    ClipboardList,
+    FileSignature,
+    FileText,
     Folder,
+    FolderCheck,
+    GraduationCap,
     LayoutDashboard,
     NotebookPen,
     Settings,
     UserPlus2,
+    UserRound,
     UserRoundCog,
-    FileText,
     Users,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { cv as studentCvRoute } from '@/routes/academic';
+import { index as companiesIndex } from '@/routes/academic/companies';
 import { submission as dossierSubmissionIndex } from '@/routes/academic/dossiers';
 import { teacher as teacherDossierIndex } from '@/routes/academic/dossiers';
 import { supervisor as supervisorDossierIndex } from '@/routes/academic/dossiers';
@@ -25,312 +31,427 @@ import { index as facultiesIndex } from '@/routes/academic/faculties';
 import { internship as internshipIndex } from '@/routes/academic/groups';
 import { student as studentIndex } from '@/routes/academic/groups';
 import { supervision as groupSupervisionIndex } from '@/routes/academic/groups';
-import { reportReview as reportReviewIndex } from '@/routes/academic/internship';
-import { submission as internshipSubmissionIndex } from '@/routes/academic/internship';
-import { validation as internshipValidationIndex } from '@/routes/academic/internship';
+import {
+    annexes as internshipAnnexes,
+    formalization as internshipFormalization,
+    reportReview as reportReviewIndex,
+    submission as internshipSubmissionIndex,
+    validation as internshipValidationIndex,
+} from '@/routes/academic/internship';
+import { index as adminJobBoardIndex } from '@/routes/academic/jobboard/admin';
+import { index as teacherJobBoardIndex } from '@/routes/academic/jobboard/teacher';
 import { index as schoolsIndex } from '@/routes/academic/schools';
 import { index as sectionsIndex } from '@/routes/academic/sections';
 import { index as semestersIndex } from '@/routes/academic/semesters';
 import { index as studentsIndex } from '@/routes/academic/students';
 import { index as subadminsIndex } from '@/routes/academic/subadmins';
-import { student as studentSupervisionIndex } from '@/routes/academic/supervision';
-import { validation as supervisionValidationIndex } from '@/routes/academic/supervision';
+import {
+    practicePlans as supervisionPracticePlans,
+    practiceReports as supervisionPracticeReports,
+    validation as supervisionValidationIndex,
+} from '@/routes/academic/supervision';
 import { submission as supervisionSubmissionIndex } from '@/routes/academic/supervision';
 import { index as supervisorsIndex } from '@/routes/academic/supervisors';
 import { index as teachersIndex } from '@/routes/academic/teachers';
+import { requests as companyRequests } from '@/routes/company';
+import { dashboard as companyDashboard } from '@/routes/company';
+import { index as companyJobBoardIndex } from '@/routes/company/jobboard';
+import { edit as companyProfileEdit } from '@/routes/company/profile';
 import { index as registerIndex } from '@/routes/register';
 import { index as resourceIndex } from '@/routes/resource';
+import {
+    document as documentSettings,
+    internship as internshipSettings,
+} from '@/routes/settings/academic';
+import { ROLES, USER_TYPES } from '@/shared/config/roles';
+import type { NavItem } from '@/shared/types';
 
-export const ACADEMIC_NAV = [
+/**
+ * Un bloque del menú lateral.
+ * - `label`: título del bloque (sin label, el bloque va sin encabezado).
+ * - `steps`: dibuja los ítems como pasos conectados de un flujo.
+ */
+export type NavSection = {
+    id: string;
+    label?: string;
+    steps?: boolean;
+    items: NavItem[];
+};
+
+export const ACADEMIC_NAV: NavSection[] = [
     {
-        title: 'Panel',
-        href: dashboard(),
-        icon: LayoutDashboard,
-    },
-    {
-        title: 'Validaciones',
-        href: '#',
-        icon: BadgeCheck,
-        roles: [1, 2, 3],
+        id: 'main',
         items: [
             {
-                title: 'Documentación',
+                title: 'Panel',
+                href: dashboard(),
+                icon: LayoutDashboard,
+            },
+        ],
+    },
+
+    // Documentos personales: expediente propio y CV
+    {
+        id: 'personal',
+        label: 'Documentos personales',
+        items: [
+            {
+                title: 'Mi documentación',
                 href: dossierSubmissionIndex().url,
-                roles: [3, 4, 5],
+                icon: FolderCheck,
+                roles: [ROLES.TEACHER, ROLES.SUPERVISOR, ROLES.STUDENT],
             },
             {
-                title: 'Docente Titular',
-                href: teacherDossierIndex().url,
-                roles: [1, 2],
-            },
-            {
-                title: 'Docente Supervisor',
-                href: supervisorDossierIndex().url,
-                roles: [1, 2, 3],
-            },
-            {
-                title: 'Estudiante',
-                href: studentDossierIndex().url,
-                roles: [1, 2, 3],
+                title: 'Mi CV',
+                href: studentCvRoute().url,
+                icon: UserRound,
+                roles: [ROLES.STUDENT],
             },
         ],
     },
+
+    // Estudiante: la pasantía es un flujo, se muestra como pasos
     {
-        title: 'Documentación',
-        href: dossierSubmissionIndex().url,
-        icon: BadgeCheck,
-        roles: [4, 5],
-    },
-    {
-        title: 'Grupos',
-        href: '#',
-        icon: Boxes,
-        roles: [1, 2, 3],
+        id: 'internship',
+        label: 'Pasantía',
+        steps: true,
         items: [
             {
-                title: 'Por Práctica',
-                href: internshipIndex().url,
-                roles: [1, 2, 3],
+                title: 'Mi pasantía',
+                href: internshipSubmissionIndex().url,
+                icon: GraduationCap,
+                roles: [ROLES.STUDENT],
             },
             {
-                title: 'Por Estudiante',
-                href: studentIndex().url,
-                roles: [1, 2, 3],
+                title: 'Formalización',
+                href: internshipFormalization().url,
+                icon: FileSignature,
+                roles: [ROLES.STUDENT],
             },
-        ],
-    },
-    {
-        title: 'Documentos de prácticas',
-        href: '#',
-        icon: Folder,
-        roles: [4],
-        items: [
             {
-                title: 'Planes de prácticas',
-                href: '/internship/practice-plans',
+                title: 'Revisión de prácticas',
+                href: reportReviewIndex().url,
+                icon: ClipboardList,
+                roles: [ROLES.STUDENT],
+            },
+            {
+                title: 'Anexos del informe',
+                href: internshipAnnexes().url,
                 icon: FileText,
-                roles: [4],
-            },
-            {
-                title: 'Informes de prácticas',
-                href: '/internship/practice-reports',
-                icon: FileText,
-                roles: [4],
+                roles: [ROLES.STUDENT],
             },
         ],
     },
+
+    // Supervisor
     {
-        title: 'Seguimiento',
-        href: '#',
-        icon: BookMarked,
-        roles: [1, 2, 3],
+        id: 'supervision',
+        label: 'Supervisión',
         items: [
             {
-                title: 'Est. Prácticas',
-                href: internshipValidationIndex().url,
-                roles: [1, 2, 3],
+                title: 'Mis estudiantes',
+                href: groupSupervisionIndex().url,
+                icon: Users,
+                roles: [ROLES.SUPERVISOR],
             },
             {
-                title: 'Eval. Prácticas',
+                title: 'Documentos de prácticas',
+                href: '#',
+                icon: Folder,
+                roles: [ROLES.SUPERVISOR],
+                items: [
+                    {
+                        title: 'Planes de prácticas',
+                        href: supervisionPracticePlans().url,
+                        roles: [ROLES.SUPERVISOR],
+                    },
+                    {
+                        title: 'Informes de prácticas',
+                        href: supervisionPracticeReports().url,
+                        roles: [ROLES.SUPERVISOR],
+                    },
+                ],
+            },
+            {
+                title: 'Evaluar estudiantes',
                 href: supervisionSubmissionIndex().url,
-                roles: [1, 2, 3],
-            },
-            {
-                title: 'Rev. Prácticas',
-                href: supervisionValidationIndex().url,
-                roles: [1, 2, 3],
+                icon: NotebookPen,
+                roles: [ROLES.SUPERVISOR],
             },
         ],
     },
+
+    // Admin / Subadmin / Docente
     {
-        title: 'Pasantía',
-        href: internshipSubmissionIndex().url,
-        icon: Folder,
-        roles: [5],
-    },
-    {
-        title: 'Formalización',
-        href: '/internship/formalization',
-        icon: ClipboardCheck,
-        roles: [5],
-    },
-    {
-        title: 'Rev. Prácticas',
-        href: studentSupervisionIndex().url,
-        icon: NotebookPen,
-        roles: [5],
-    },
-    {
-        title: 'Rev. informe',
-        href: reportReviewIndex().url,
-        icon: FileText,
-        roles: [5],
-    },
-    {
-        title: 'Estudiantes',
-        href: groupSupervisionIndex().url,
-        icon: Users,
-        roles: [4],
-    },
-    {
-        title: 'Evaluación',
-        href: supervisionSubmissionIndex().url,
-        icon: NotebookPen,
-        roles: [4],
-    },
-    {
-        title: 'Usuarios',
-        href: '#',
-        icon: UserRoundCog,
-        roles: [1, 2, 3],
+        id: 'management',
+        label: 'Gestión',
         items: [
             {
-                title: 'Nuevo Usuario',
-                href: registerIndex().url,
-                icon: UserPlus2,
-                roles: [1, 2, 3],
+                title: 'Validar documentación',
+                href: '#',
+                icon: BadgeCheck,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                items: [
+                    {
+                        title: 'Docentes titulares',
+                        href: teacherDossierIndex().url,
+                        roles: [ROLES.ADMIN, ROLES.SUBADMIN],
+                    },
+                    {
+                        title: 'Docentes supervisores',
+                        href: supervisorDossierIndex().url,
+                        roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                    },
+                    {
+                        title: 'Estudiantes',
+                        href: studentDossierIndex().url,
+                        roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                    },
+                ],
             },
             {
-                title: 'L. de Subadmins',
-                href: subadminsIndex().url,
-                roles: [1],
+                title: 'Grupos de prácticas',
+                href: '#',
+                icon: Boxes,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                items: [
+                    {
+                        title: 'Por práctica',
+                        href: internshipIndex().url,
+                    },
+                    {
+                        title: 'Por estudiante',
+                        href: studentIndex().url,
+                    },
+                ],
             },
             {
-                title: 'L. de Docentes Titulares',
-                href: teachersIndex().url,
-                roles: [1, 2],
+                title: 'Seguimiento',
+                href: '#',
+                icon: BookMarked,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                items: [
+                    {
+                        title: 'Prácticas de estudiantes',
+                        href: internshipValidationIndex().url,
+                    },
+                    {
+                        title: 'Evaluaciones de supervisión',
+                        href: supervisionSubmissionIndex().url,
+                    },
+                    {
+                        title: 'Revisión de evaluaciones',
+                        href: supervisionValidationIndex().url,
+                    },
+                ],
             },
             {
-                title: 'L. de Docentes Supervisores',
-                href: supervisorsIndex().url,
-                roles: [1, 2, 3],
+                title: 'Empresas',
+                href: companiesIndex().url,
+                icon: Building2,
+                roles: [ROLES.TEACHER],
             },
             {
-                title: 'L. de Estudiantes',
-                href: studentsIndex().url,
-                roles: [1, 2, 3],
+                title: 'Bolsa laboral',
+                href: adminJobBoardIndex().url,
+                icon: BriefcaseBusiness,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN],
+                badge: 'Nuevo',
+            },
+            {
+                title: 'Bolsa laboral',
+                href: teacherJobBoardIndex().url,
+                icon: BriefcaseBusiness,
+                roles: [ROLES.TEACHER],
+                badge: 'Nuevo',
             },
         ],
     },
+
+    // Administración de usuarios y estructura académica
     {
-        title: 'Empresas',
-        href: '/empresas',
-        icon: Building2,
-        roles: [3],
-    },
-    {
-        title: 'Academico',
-        href: '#',
-        icon: Folder,
-        roles: [1, 2],
+        id: 'administration',
+        label: 'Administración',
         items: [
             {
-                title: 'Semestres',
-                href: semestersIndex().url,
-                roles: [1, 2, 3],
+                title: 'Usuarios',
+                href: '#',
+                icon: UserRoundCog,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
+                items: [
+                    {
+                        title: 'Registrar usuario',
+                        href: registerIndex().url,
+                        icon: UserPlus2,
+                    },
+                    {
+                        title: 'Subadministradores',
+                        href: subadminsIndex().url,
+                        roles: [ROLES.ADMIN],
+                    },
+                    {
+                        title: 'Docentes titulares',
+                        href: teachersIndex().url,
+                        roles: [ROLES.ADMIN, ROLES.SUBADMIN],
+                    },
+                    {
+                        title: 'Docentes supervisores',
+                        href: supervisorsIndex().url,
+                    },
+                    {
+                        title: 'Estudiantes',
+                        href: studentsIndex().url,
+                    },
+                ],
             },
             {
-                title: 'Facultades',
-                href: facultiesIndex().url,
-                roles: [1, 2, 4],
-            },
-            {
-                title: 'Escuelas',
-                href: schoolsIndex().url,
-                roles: [1, 2],
-            },
-            {
-                title: 'Secciones',
-                href: sectionsIndex().url,
-                roles: [1, 2],
+                title: 'Académico',
+                href: '#',
+                icon: CalendarRange,
+                roles: [ROLES.ADMIN, ROLES.SUBADMIN],
+                items: [
+                    {
+                        title: 'Semestres',
+                        href: semestersIndex().url,
+                    },
+                    {
+                        title: 'Facultades',
+                        href: facultiesIndex().url,
+                    },
+                    {
+                        title: 'Escuelas',
+                        href: schoolsIndex().url,
+                    },
+                    {
+                        title: 'Secciones',
+                        href: sectionsIndex().url,
+                    },
+                ],
             },
         ],
     },
 ];
 
-export const COMPANY_NAV = [
+export const COMPANY_NAV: NavSection[] = [
     {
-        title: 'Panel',
-        href: dashboard(),
-        icon: LayoutDashboard,
-    },
-    {
-        title: 'Solicitudes de estudiantes',
-        href: '/empresa/solicitudes',
-        icon: Users,
-    },
-    {
-        title: 'Perfil empresarial',
-        href: '/settings/profile',
-        icon: Building2,
-    },
-];
-
-export const ADMIN_NAV = [
-    {
-        title: 'Panel',
-        href: dashboard(),
-        icon: LayoutDashboard,
-    },
-    {
-        title: 'Usuarios',
-        href: '#',
-        icon: Briefcase,
+        id: 'main',
+        items: [
+            {
+                title: 'Panel',
+                href: companyDashboard().url,
+                icon: LayoutDashboard,
+            },
+            {
+                title: 'Solicitudes de estudiantes',
+                href: companyRequests().url,
+                icon: Users,
+            },
+            {
+                title: 'Perfil empresarial',
+                href: companyProfileEdit().url,
+                icon: Building2,
+            },
+            {
+                title: 'Bolsa laboral',
+                href: companyJobBoardIndex().url,
+                icon: BriefcaseBusiness,
+                badge: 'Nuevo',
+            },
+        ],
     },
 ];
 
-export const ACADEMIC_SETTINGS_NAV = [
+export const ADMIN_NAV: NavSection[] = [
     {
-        title: 'Internship',
-        href: '/settings/internship',
+        id: 'main',
+        items: [
+            {
+                title: 'Panel',
+                href: dashboard(),
+                icon: LayoutDashboard,
+            },
+        ],
+    },
+    {
+        id: 'administration',
+        label: 'Administración',
+        items: [
+            {
+                title: 'Usuarios',
+                href: '#',
+                icon: UserRoundCog,
+                items: [
+                    {
+                        title: 'Registrar usuario',
+                        href: registerIndex().url,
+                        icon: UserPlus2,
+                    },
+                    {
+                        title: 'Subadministradores',
+                        href: subadminsIndex().url,
+                    },
+                    {
+                        title: 'Docentes titulares',
+                        href: teachersIndex().url,
+                    },
+                    {
+                        title: 'Docentes supervisores',
+                        href: supervisorsIndex().url,
+                    },
+                    {
+                        title: 'Estudiantes',
+                        href: studentsIndex().url,
+                    },
+                ],
+            },
+            {
+                title: 'Bolsa laboral',
+                href: adminJobBoardIndex().url,
+                icon: BriefcaseBusiness,
+                badge: 'Nuevo',
+            },
+        ],
+    },
+];
+
+export const ACADEMIC_SETTINGS_NAV: NavItem[] = [
+    {
+        title: 'Configuración de prácticas',
+        href: internshipSettings().url,
         icon: Settings,
     },
     {
-        title: 'Document',
-        href: '/settings/document',
+        title: 'Configuración de documentos',
+        href: documentSettings().url,
         icon: FileText,
-        roles: [1, 2],
+        roles: [ROLES.ADMIN, ROLES.SUBADMIN],
     },
 ];
 
-export const FOOTER_NAV = [
+export const FOOTER_NAV: NavItem[] = [
     {
         title: 'Recursos Administrativos',
         href: resourceIndex().url,
         icon: Archive,
-        userTypes: [1],
+        userTypes: [USER_TYPES.ADMIN],
     },
     {
         title: 'Recursos',
         href: resourceIndex().url,
         icon: Archive,
-        userTypes: [2],
+        userTypes: [USER_TYPES.ACADEMIC],
     },
     {
         title: 'Recursos Empresariales',
         href: resourceIndex().url,
         icon: Archive,
-        userTypes: [3],
+        userTypes: [USER_TYPES.COMPANY],
     },
     {
         title: 'Configuración',
-        href: '/settings/internship',
+        href: internshipSettings().url,
         icon: Settings,
-        userTypes: [2],
-        roles: [1, 2, 3],
-    },
-    {
-        title: 'Repositorio',
-        href: 'https://github.com/martii-n/system-ppp-unjfsc',
-        icon: Folder,
-        userTypes: [1, 2],
-        roles: [1, 2],
-    },
-    {
-        title: 'Documentación',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-        userTypes: [1, 2],
-        roles: [1, 2],
+        userTypes: [USER_TYPES.ACADEMIC],
+        roles: [ROLES.ADMIN, ROLES.SUBADMIN, ROLES.TEACHER],
     },
 ];

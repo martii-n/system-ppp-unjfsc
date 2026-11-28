@@ -29,6 +29,10 @@ declare module '@inertiajs/core' {
                 selectedAssignmentId?: number;
                 sessionToken: string | null;
             };
+            jobboard?: {
+                menuBadgeUntil: string | null;
+                experimentalUntil: string | null;
+            };
             [key: string]: unknown;
         };
     }

@@ -4,10 +4,11 @@ import type {
     ResourcePageProps,
     ResourceItem,
 } from '@/modules/resources/types';
+import { USER_TYPES } from '@/shared/config/roles';
 import type { TableData } from '@/shared/hooks/use-config-table';
 import AppLayout from '@/shared/layouts/app-layout';
-import AcademicResourceContent from './academic-resource-content';
-import AdminResourceContent from './admin-resource-content';
+import AcademicResourceContent from '../components/academic-resource-content';
+import AdminResourceContent from '../components/admin-resource-content';
 
 type ResourceProps = Partial<Omit<ResourcePageProps, 'resources'>> & {
     resources?: TableData<ResourceItem>;
@@ -23,16 +24,22 @@ export default function Resource(props: ResourceProps) {
         ? resources
         : resources?.data || [];
 
-    if (auth.user.type_id === 1) {
+    if (auth.user.type_id === USER_TYPES.ADMIN) {
         return (
             <AppLayout>
                 <Head title="Recursos Administrativos" />
-                <AdminResourceContent />
+                <AdminResourceContent
+                    resources={dataList}
+                    documentTypes={documentTypes ?? []}
+                    roles={roles ?? []}
+                    faculties={faculties ?? []}
+                    initialFilters={initialFilters ?? null}
+                />
             </AppLayout>
         );
     }
 
-    if (auth.user.type_id === 2) {
+    if (auth.user.type_id === USER_TYPES.ACADEMIC) {
         return (
             <AppLayout>
                 <Head title="Recursos Académicos" />
@@ -47,11 +54,11 @@ export default function Resource(props: ResourceProps) {
         );
     }
 
-    if (auth.user.type_id === 3) {
+    if (auth.user.type_id === USER_TYPES.COMPANY) {
         return (
             <AppLayout>
                 <Head title="Recursos Empresariales" />
-                <CompanyResourceContent />
+                <CompanyResourceContent resources={dataList} />
             </AppLayout>
         );
     }
